@@ -1,0 +1,37 @@
+{
+  "name": "aurora-connector-backend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "TCP-to-WebSocket bridge between IVAO Aurora's 3rd party interface and the flight strip frontend",
+  "main": "src/index.js",
+  "bin": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "predev": "node scripts/cleanReleaseArtifacts.js",
+    "dev": "nodemon src/index.js",
+    "mock:aurora": "node scripts/mockAuroraServer.js",
+    "package": "pkg . --targets node22-win-x64 --output ../release/AuroraConnector.exe"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "nodemailer": "^10.6.3",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.7.5",
+    "ws": "^8.22.0"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^5.16.1",
+    "nodemon": "^3.1.4"
+  },
+  "pkg": {
+    "assets": [
+      "public/**/*",
+      "assets/**/*"
+    ]
+  }
+}

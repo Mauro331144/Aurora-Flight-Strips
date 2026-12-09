@@ -1,0 +1,241 @@
+@import 'tailwindcss';
+
+/* Hard requirement: no rounded corners anywhere in this app. Clearing the
+   entire radius namespace means every rounded-* utility (including ones
+   used by mistake later) resolves to nothing, instead of relying on
+   everyone remembering not to type "rounded-lg". rounded-none is still used
+   explicitly on top-level surfaces to make the intent visible in the markup. */
+@theme {
+  --radius-*: initial;
+
+  /* IVAO Aurora radar palette - LIGHT MODE values live here as the base/
+     default. Used with a consistent meaning throughout, not just as
+     decoration: green = live/current state, amber = an ATC-assigned/cleared
+     value, cyan = identity & structural chrome. Dark mode (the app's
+     original look, and still what actually loads by default - see
+     :root.dark below and useTheme.js) overrides every one of these same
+     custom properties, so every existing bg-radar-bg/border-radar-line/
+     text-radar-green/etc. utility across the whole app is theme-aware for
+     free, with zero changes needed in any component file.
+
+     The light values follow Radix Colors (https://www.radix-ui.com/colors,
+     MIT, v3.0.0; light scales Slate, Cyan, Amber, Green, Red, Yellow, Orange)
+     and use each step for the job Radix defines for it instead of shades
+     picked by eye:
+       steps 2-5   quiet surfaces, control fill, pressed state  (bg, inset-*, hover)
+       step  7     borders of interactive elements              (line)
+       step  9     SOLID fills, vivid, black text on top        (*-solid)
+       step 11     text and lines of a colour                   (cyan, amber, green, red ...)
+       step 12     highest-contrast text                        (neutral-100)
+     One adjustment: Radix step 11 only reaches 3.9-4.2:1 on the grey
+     surfaces, so the coloured TEXT values are pulled 25 % towards step 12
+     (WCAG AA, 4.5:1, on every surface here - styles/palette.check.mjs). */
+  --color-radar-bg: #e8e8ec; /* slate 4: the page, strips stand out as white cards on it */
+  --color-radar-panel: #ffffff; /* strips, dialogs */
+  --color-radar-line: #cdced6; /* slate 7 */
+  --color-radar-inset-weak: #f9f9fb; /* slate 2: groups inside a dialog */
+  --color-radar-inset: #f0f0f3; /* slate 3: buttons, inputs, the strip's header band */
+  --color-radar-inset-strong: #e8e8ec; /* slate 4: list headers */
+  --color-radar-hover: #e0e1e6; /* slate 5: pressed */
+  --color-radar-field: #ffffff; /* wells that are black in dark mode: squawk, typed waypoint, QDM banner */
+  --color-radar-green: #1f714d; /* green 11 -> 12 */
+  --color-radar-green-dim: #3a6b5a;
+  --color-radar-green-solid: #30a46c; /* green 9 */
+  --color-radar-cyan: #0f6d84; /* cyan 11 -> 12 */
+  --color-radar-cyan-solid: #00a2c7; /* cyan 9 */
+  --color-radar-amber: #945809; /* amber 11 -> 12 */
+  --color-radar-amber-solid: #ffc53d; /* amber 9 */
+
+  /* Tailwind's own neutral-* scale, redefined as a "prominence rank" rather
+     than a literal lightness (100 = most prominent text, 900 = most faded) -
+     the app leans on text-neutral-100..800 everywhere for labels/secondary
+     text, so light mode needs its OWN scale (dark text on a light panel)
+     rather than reusing values tuned for light text on a near-black panel.
+     Slate 12 and 11 with the ranks between interpolated; 600 and up are the
+     faded/disabled ranks. */
+  --color-neutral-100: #1c2024;
+  --color-neutral-200: #2d3136;
+  --color-neutral-300: #3e4248;
+  --color-neutral-400: #4f535a;
+  --color-neutral-500: #60646c;
+  --color-neutral-600: #80838d;
+  --color-neutral-700: #a2a4b0;
+  --color-neutral-800: #cdced6;
+  --color-neutral-900: #e0e1e6;
+}
+
+/* Dark mode = the app's original, still-default look (see useTheme.js: the
+   .dark class starts out present on <html>, removed only when the user
+   explicitly switches to light). :root.dark beats a bare :root theme
+   default on specificity regardless of source order, so this reliably wins
+   whenever the class is present. On <html> specifically (not some inner
+   App.jsx wrapper div): a large part of this app's popovers render via
+   createPortal straight to document.body, outside App's own subtree, and
+   still need to inherit these same custom properties. The inset/hover/field
+   tokens are exactly the translucent black/white the components used before
+   they existed (bg-black/30 ...), so nothing changes here. */
+:root.dark {
+  --color-radar-bg: #0a0f0d;
+  --color-radar-panel: #101613;
+  --color-radar-line: #1f2c27;
+  --color-radar-inset-weak: rgb(0 0 0 / 0.2);
+  --color-radar-inset: rgb(0 0 0 / 0.3);
+  --color-radar-inset-strong: rgb(0 0 0 / 0.4);
+  --color-radar-hover: rgb(255 255 255 / 0.05);
+  --color-radar-field: #000000;
+  --color-radar-green: #39ff88;
+  --color-radar-green-dim: #2f6b4a;
+  --color-radar-green-solid: var(--color-radar-green);
+  --color-radar-cyan: #4dd8e6;
+  --color-radar-cyan-solid: var(--color-radar-cyan);
+  --color-radar-amber: #ffb020;
+  --color-radar-amber-solid: var(--color-radar-amber);
+
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+}
+
+/* The Tailwind reds/yellows/oranges the components use directly (emergency,
+   warnings, squawk deviation) are written for a dark page: light text on a
+   deep tint (bg-red-950, text-red-300). In light mode the same utilities
+   get the Radix values for the same job - a pale tint behind dark text -
+   the way neutral-* is inverted above (red/yellow/orange 3-4 tints, 7-9
+   borders, solid red with white text, 11 -> 12 text). Dark mode keeps
+   Tailwind's own. */
+:root:not(.dark) {
+  --color-red-100: #641723;
+  --color-red-200: #641723;
+  --color-red-300: #b4272e;
+  --color-red-400: #b4272e;
+  --color-red-500: #b4272e;
+  --color-red-600: #ce2c31;
+  --color-red-700: #e5484d;
+  --color-red-800: #eb8e90;
+  --color-red-900: #ffdbdc;
+  --color-red-950: #feebec;
+  --color-yellow-200: #473b1f;
+  --color-yellow-300: #473b1f;
+  --color-yellow-400: #473b1f;
+  --color-yellow-500: #d5ae39;
+  --color-yellow-600: #d5ae39;
+  --color-yellow-950: #fffab8;
+  --color-orange-400: #af4607;
+  --color-orange-500: #af4607;
+  --color-green-500: #218358;
+}
+
+/* Space the page keeps free at the top. iOS reports env(safe-area-inset-top)
+   (notch, status bar) - but in an iPad home-screen app the translucent status
+   bar (clock, battery) lies over the page and the header still sat partly
+   behind it, whatever the device reported. --min-top is set by
+   settings/store.js (applyEffects): a little more than the status bar in that
+   app, or the controller's own choice (utils/safeArea.js). Every fixed/
+   full-screen element at the top uses this variable, not env(). */
+:root {
+  --top-inset: max(env(safe-area-inset-top, 0px), var(--min-top, 0px));
+}
+
+/* Settings menu, tab KOPFZEILE & FARBEN - applied as data attributes on <html>
+   by settings/store.js (applyEffects), so every token-based utility AND every
+   portalled popover follows. Declared after the theme blocks above: same
+   specificity as :root.dark, so source order lets these win.
+
+   Hoher Kontrast: brighter secondary text and clearly visible lines.
+
+   Farbenblind-sicher: the five status roles moved apart for red/green and
+   blue/yellow colour vision (protan/deutan/tritan simulated, CIE76 distance
+   of the weakest pair: standard dark palette 14, this one 18+): live/granted/
+   active -> blue (instead of green), assigned values -> orange, identity &
+   chrome -> near white in dark mode / near black in light mode (instead of
+   cyan), squawk deviation -> magenta (instead of orange), emergency stays
+   red. The Tailwind colours the components use directly for those roles
+   (orange-*, green-500, red-*) are moved with them. The *-solid fills of
+   the moved roles follow in light mode (black text on them: blue 9, orange,
+   slate 8); in dark mode they follow the base colour by themselves. */
+:root.dark[data-contrast='high'] {
+  --color-radar-line: #4a6458;
+  --color-radar-green-dim: #6fcf9a;
+  --color-neutral-400: #e0e0e0;
+  --color-neutral-500: #cfcfcf;
+  --color-neutral-600: #a8a8a8;
+  --color-neutral-700: #8a8a8a;
+}
+:root:not(.dark)[data-contrast='high'] {
+  --color-radar-line: #8b8d98; /* slate 9 */
+  --color-radar-green-dim: #2b5e48;
+  --color-neutral-400: #2d3136;
+  --color-neutral-500: #3e4248;
+  --color-neutral-600: #4f535a;
+  --color-neutral-700: #60646c;
+}
+:root.dark[data-palette='colorblind'] {
+  --color-radar-green: #4a90ff;
+  --color-radar-green-dim: #3a6fbd;
+  --color-radar-amber: #ffa21f;
+  --color-radar-cyan: #e8eef2;
+  --color-orange-400: #ff4da6;
+  --color-orange-500: #ff4da6;
+  --color-green-500: #4a90ff;
+}
+:root:not(.dark)[data-palette='colorblind'] {
+  --color-radar-green: #0e64b4; /* blue 11 -> 12 */
+  --color-radar-green-dim: #346c9d;
+  --color-radar-green-solid: #0090ff; /* blue 9 */
+  --color-radar-amber-solid: #ffa21f;
+  --color-radar-cyan: #1c2024; /* slate 12 */
+  --color-radar-cyan-solid: #b9bbc6; /* slate 8 */
+  --color-orange-400: #c2186b;
+  --color-orange-500: #c2186b;
+  --color-green-500: #1a5fd0;
+  --color-red-400: #b3122b;
+  --color-red-500: #8f0a1f;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-radar-bg text-neutral-100;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+}
+
+/* 1000 ft before the cleared altitude (utils/altitudeAlert.js): the altitude field
+   blinks yellow, five times. An overlay on the button (::after) so the field's own
+   look needs no restating: hard on/off (step-end) in 0.5 s - yellow for the first
+   half, clear for the second - five times, then FlightLevelPicker drops the class
+   on animationend. The tint keeps the amber altitude readable underneath. */
+.altitude-alert {
+  position: relative;
+}
+.altitude-alert::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border: 2px solid #facc15;
+  background: rgb(250 204 21 / 0.4);
+  opacity: 0;
+  animation: altitude-alert 0.5s step-end 5;
+}
+@keyframes altitude-alert {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

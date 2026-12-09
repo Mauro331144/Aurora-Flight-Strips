@@ -1,0 +1,59 @@
+# Aurora Connector relay (README "Relay"). Settings: a .env next to this file (.env.example).
+#   in the project:             docker compose up -d --build                        -> https://<DOMAIN>
+#   server package (pack:relay): docker load -i aurora-relay.tar.gz && docker compose up -d   (ANLEITUNG.md)
+# AuroraAgent.exe for the download button: put it into ./download/ (npm run build:agent -- https://<DOMAIN>).
+name: aurora-relay
+
+# Logs stay small and short-lived (rotation): at most 3 x 10 MB per service.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+services:
+  relay:
+    build: .
+    image: ${RELAY_IMAGE:-ghcr.io/mauro331144/aurora-flight-strips:latest}
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      MAX_SESSIONS: ${MAX_SESSIONS:-40}
+      IDLE_MINUTES: ${IDLE_MINUTES:-10}
+      AGENT_FILE: /download/AuroraAgent.exe
+      MAX_PER_IP: ${MAX_PER_IP:-5}
+      LEGAL_DIR: /legal
+      HUB_KEY: ${HUB_KEY:-}
+      # airport library (relay/library.js): the owner's mail for a change that waits for his OK - Gmail + app password
+      # (ANLEITUNG.md "Freigabe-Mails"); the link in the mail is built from PUBLIC_URL only
+      PUBLIC_URL: https://${DOMAIN:-localhost}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      NOTIFY_TO: ${NOTIFY_TO:-}
+      LIBRARY_MAX_PER_HOUR: ${LIBRARY_MAX_PER_HOUR:-20}
+    volumes:
+      - relay-data:/data
+      - ./download:/download:ro
+      # impressum.html and datenschutz.html (from the *.example files), linked at the bottom of every page
+      - ./legal:/legal:ro
+
+  # HTTPS for DOMAIN (certificate from Let's Encrypt by itself; ports 80 and 443 must reach this host)
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    logging: *logging
+    depends_on: [relay]
+    ports:
+      - '80:80'
+      - '443:443'
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  relay-data:
+  caddy-data:
+  caddy-config:

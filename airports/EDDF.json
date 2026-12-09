@@ -1,0 +1,2922 @@
+{
+  "schema": 1,
+  "icao": "EDDF",
+  "name": "Frankfurt am Main",
+  "city": "Frankfurt",
+  "country": "DE",
+  "timezone": "Europe/Berlin",
+  "reference": {
+    "lat": 50.0333,
+    "lon": 8.5706
+  },
+  "elevationFt": 361,
+  "magneticDeclinationDeg": 3.6,
+  "transitionAltitudeFt": 5000,
+  "metarIcao": "EDDF",
+  "stationPrefixes": [
+    "EDDF",
+    "EDGG"
+  ],
+  "runways": {
+    "defaultConfig": "25",
+    "configs": [
+      {
+        "id": "25",
+        "runways": [
+          "25L",
+          "25C",
+          "25R",
+          "18"
+        ],
+        "centerRunway": "25C",
+        "crossingPoints": [
+          "T",
+          "M8",
+          "M30",
+          "Y"
+        ],
+        "stars": [
+          {
+            "code": "A",
+            "routing": "Nord"
+          },
+          {
+            "code": "B",
+            "routing": "Süd"
+          }
+        ]
+      },
+      {
+        "id": "07",
+        "runways": [
+          "07L",
+          "07C",
+          "07R",
+          "18"
+        ],
+        "centerRunway": "07C",
+        "crossingPoints": [
+          "T",
+          "M6",
+          "M8"
+        ],
+        "stars": [
+          {
+            "code": "D",
+            "routing": "Nord"
+          },
+          {
+            "code": "C",
+            "routing": "Süd"
+          }
+        ]
+      }
+    ],
+    "independent": [
+      "18"
+    ],
+    "headings": [
+      {
+        "runway": "25",
+        "deg": 246
+      },
+      {
+        "runway": "07",
+        "deg": 66
+      },
+      {
+        "runway": "18",
+        "deg": 180
+      }
+    ],
+    "tailwindWatch": {
+      "runway": "18",
+      "cautionKt": 10,
+      "limitKt": 15
+    },
+    "restricted": {
+      "runways": [
+        "07L",
+        "25R"
+      ],
+      "typePrefixes": [
+        "A388",
+        "B74",
+        "DC10",
+        "MD11",
+        "L101"
+      ],
+      "vfr": true
+    }
+  },
+  "goAround": {
+    "altitude": 50,
+    "waypoints": {
+      "25L": "CHA",
+      "25R": "MEFTO",
+      "07R": "FKS",
+      "07L": "TAU",
+      "25C": "RWY TRACK",
+      "07C": "RWY TRACK"
+    },
+    "sectors": {
+      "25R": "EDDF_N_APP",
+      "25L": "EDDF_S_APP",
+      "07R": "EDDF_S_APP",
+      "25C": "EDDF_S_APP",
+      "07C": "EDDF_S_APP"
+    },
+    "secondary": "EDDF_APP",
+    "fallback": [
+      "EDGG_S_CTR",
+      "EDGG_CTR",
+      "EDGG_N_CTR"
+    ],
+    "arrival": "EDDF_A_APP"
+  },
+  "vfr": {
+    "reportingPoints": [
+      "N",
+      "L",
+      "R1",
+      "S"
+    ],
+    "clearedAltitude": 15
+  },
+  "approachTypes": [
+    "ILS",
+    "ILS Z",
+    "ILS Y",
+    "RNP X",
+    "RNP Y",
+    "RNP Z",
+    "GLS",
+    "GLS Z",
+    "GLS Y",
+    "VIS"
+  ],
+  "taxi": {
+    "letters": [
+      "M",
+      "R",
+      "L",
+      "S",
+      "W"
+    ],
+    "outStands": [
+      "V134-136",
+      "V151-178",
+      "A1",
+      "B10",
+      "C2",
+      "F232A",
+      "F233A",
+      "V701"
+    ]
+  },
+  "pushback": {
+    "baa": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "facings": [
+      "North",
+      "South",
+      "East",
+      "West"
+    ]
+  },
+  "seats": {
+    "groups": [
+      {
+        "key": "delivery",
+        "label": "Delivery",
+        "positions": [
+          "Delivery"
+        ]
+      },
+      {
+        "key": "apron",
+        "label": "Apron",
+        "positions": [
+          "Apron Gesamt",
+          "Apron East",
+          "Apron West"
+        ]
+      },
+      {
+        "key": "tower",
+        "label": "Tower",
+        "positions": [
+          "Tower Gesamt",
+          "Tower Nord",
+          "Tower Süd"
+        ]
+      },
+      {
+        "key": "approach",
+        "label": "Approach",
+        "positions": [
+          "Approach Gesamt",
+          "Nord Approach",
+          "Süd Approach",
+          "Arrival",
+          "Departure"
+        ]
+      }
+    ],
+    "callsignRules": [
+      {
+        "end": "_DEL",
+        "position": "Delivery"
+      },
+      {
+        "has": [
+          "_GND",
+          "_APR"
+        ],
+        "position": "Apron Gesamt"
+      },
+      {
+        "has": [
+          "_TWR"
+        ],
+        "position": "Tower Gesamt",
+        "north": "Tower Nord",
+        "south": "Tower Süd"
+      },
+      {
+        "has": [
+          "_ARR",
+          "_A_APP"
+        ],
+        "position": "Arrival"
+      },
+      {
+        "has": [
+          "_DEP"
+        ],
+        "position": "Departure"
+      },
+      {
+        "has": [
+          "_APP"
+        ],
+        "position": "Approach Gesamt",
+        "north": "Nord Approach",
+        "south": "Süd Approach"
+      }
+    ],
+    "approachColumns": {
+      "Approach Gesamt": [
+        "inbound"
+      ],
+      "Nord Approach": [
+        "inbound"
+      ],
+      "Süd Approach": [
+        "inbound"
+      ],
+      "Arrival": [
+        "inbound"
+      ],
+      "Departure": [
+        "outbound"
+      ]
+    }
+  },
+  "procedures": {
+    "sidRules": "eddf",
+    "starTransitions": [
+      "SPESA",
+      "KERAX",
+      "RASVO",
+      "IMCOM",
+      "ROLIS",
+      "PETIX",
+      "EMPAX",
+      "DIXAT",
+      "DEBHI",
+      "RAMOB",
+      "ETARU",
+      "OSPUL",
+      "TABUM",
+      "UBENO",
+      "MASIR"
+    ],
+    "sidTable": {
+      "ANEKI": [
+        {
+          "designator": "X",
+          "counter": "2",
+          "runways": [
+            "07C"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "Y",
+          "counter": "2",
+          "runways": [
+            "07R"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "F",
+          "counter": "4",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "tier": "approval"
+        },
+        {
+          "designator": "L",
+          "counter": "3",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "preferred"
+        },
+        {
+          "designator": "D",
+          "counter": "4",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "E",
+          "counter": "7",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        }
+      ],
+      "CINDY": [
+        {
+          "designator": "X",
+          "counter": "2",
+          "runways": [
+            "07C"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "Y",
+          "counter": "2",
+          "runways": [
+            "07R"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "F",
+          "counter": "6",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "tier": "approval"
+        },
+        {
+          "designator": "S",
+          "counter": "8",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "preferred"
+        },
+        {
+          "designator": "L",
+          "counter": "5",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "D",
+          "counter": "3",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        }
+      ],
+      "ERTES": [
+        {
+          "designator": "F",
+          "counter": "1",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "tier": "normal"
+        },
+        {
+          "designator": "D",
+          "counter": "1",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 40,
+          "tier": "preferred"
+        },
+        {
+          "designator": "S",
+          "counter": "1",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "flag": "*",
+          "tier": "preferred"
+        },
+        {
+          "designator": "L",
+          "counter": "1",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "normal"
+        }
+      ],
+      "MARUN": [
+        {
+          "designator": "M",
+          "counter": "9",
+          "runways": [
+            "25C"
+          ],
+          "climb": 70,
+          "tier": "normal"
+        },
+        {
+          "designator": "W",
+          "counter": "4",
+          "runways": [
+            "25C"
+          ],
+          "climb": 70,
+          "tier": "preferred"
+        },
+        {
+          "designator": "K",
+          "counter": "4",
+          "runways": [
+            "25L"
+          ],
+          "climb": 70,
+          "tier": "normal"
+        },
+        {
+          "designator": "H",
+          "counter": "7",
+          "runways": [
+            "25L"
+          ],
+          "climb": 70,
+          "tier": "preferred"
+        },
+        {
+          "designator": "D",
+          "counter": "2",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 50,
+          "tier": "preferred"
+        },
+        {
+          "designator": "R",
+          "counter": "5",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "S",
+          "counter": "9",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "T",
+          "counter": "8",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "F",
+          "counter": "8",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "flag": "*",
+          "tier": "preferred"
+        },
+        {
+          "designator": "G",
+          "counter": "3",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "flag": "*",
+          "tier": "normal"
+        },
+        {
+          "designator": "N",
+          "counter": "3",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "flag": "°",
+          "tier": "normal"
+        },
+        {
+          "designator": "E",
+          "counter": "6",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 50,
+          "tier": "preferred"
+        }
+      ],
+      "OBOKA": [
+        {
+          "designator": "M",
+          "counter": "4",
+          "runways": [
+            "25C"
+          ],
+          "climb": 70,
+          "tier": "normal"
+        },
+        {
+          "designator": "W",
+          "counter": "4",
+          "runways": [
+            "25C"
+          ],
+          "climb": 70,
+          "tier": "preferred"
+        },
+        {
+          "designator": "K",
+          "counter": "4",
+          "runways": [
+            "25L"
+          ],
+          "climb": 70,
+          "tier": "normal"
+        },
+        {
+          "designator": "H",
+          "counter": "4",
+          "runways": [
+            "25L"
+          ],
+          "climb": 70,
+          "tier": "preferred"
+        },
+        {
+          "designator": "D",
+          "counter": "3",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 50,
+          "tier": "preferred"
+        },
+        {
+          "designator": "L",
+          "counter": "3",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "T",
+          "counter": "4",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "G",
+          "counter": "6",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "flag": "*",
+          "tier": "preferred"
+        },
+        {
+          "designator": "N",
+          "counter": "7",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "flag": "°",
+          "tier": "normal"
+        },
+        {
+          "designator": "E",
+          "counter": "2",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 50,
+          "tier": "preferred"
+        },
+        {
+          "designator": "R",
+          "counter": "3",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "S",
+          "counter": "6",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        }
+      ],
+      "SOBRA": [
+        {
+          "designator": "F",
+          "counter": "1",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "tier": "approval"
+        },
+        {
+          "designator": "X",
+          "counter": "2",
+          "runways": [
+            "07C"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "Y",
+          "counter": "2",
+          "runways": [
+            "07R"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "L",
+          "counter": "3",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "preferred"
+        },
+        {
+          "designator": "U",
+          "counter": "3",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "normal"
+        },
+        {
+          "designator": "N",
+          "counter": "1",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "tier": "approval"
+        },
+        {
+          "designator": "P",
+          "counter": "9",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "tier": "approval"
+        },
+        {
+          "designator": "D",
+          "counter": "8",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "E",
+          "counter": "9",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        }
+      ],
+      "SULUS": [
+        {
+          "designator": "F",
+          "counter": "6",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "tier": "approval"
+        },
+        {
+          "designator": "D",
+          "counter": "4",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 40,
+          "tier": "preferred"
+        },
+        {
+          "designator": "S",
+          "counter": "7",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "preferred"
+        },
+        {
+          "designator": "L",
+          "counter": "4",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        }
+      ],
+      "TOBAK": [
+        {
+          "designator": "M",
+          "counter": "9",
+          "runways": [
+            "25C"
+          ],
+          "climb": 70,
+          "tier": "normal"
+        },
+        {
+          "designator": "W",
+          "counter": "4",
+          "runways": [
+            "25C"
+          ],
+          "climb": 70,
+          "tier": "preferred"
+        },
+        {
+          "designator": "K",
+          "counter": "4",
+          "runways": [
+            "25L"
+          ],
+          "climb": 70,
+          "tier": "normal"
+        },
+        {
+          "designator": "H",
+          "counter": "7",
+          "runways": [
+            "25L"
+          ],
+          "climb": 70,
+          "tier": "preferred"
+        },
+        {
+          "designator": "D",
+          "counter": "2",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 50,
+          "tier": "preferred"
+        },
+        {
+          "designator": "R",
+          "counter": "6",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "S",
+          "counter": "2",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "T",
+          "counter": "1",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "F",
+          "counter": "9",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "flag": "*",
+          "tier": "preferred"
+        },
+        {
+          "designator": "G",
+          "counter": "4",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "flag": "*",
+          "tier": "normal"
+        },
+        {
+          "designator": "N",
+          "counter": "5",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "flag": "°",
+          "tier": "normal"
+        }
+      ],
+      "ULKIG": [
+        {
+          "designator": "L",
+          "counter": "4",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "preferred"
+        },
+        {
+          "designator": "S",
+          "counter": "4",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        }
+      ],
+      "FKS": [
+        {
+          "designator": "Q",
+          "counter": "3",
+          "runways": [
+            "25C",
+            "25L"
+          ],
+          "climb": 50,
+          "tier": "approval"
+        },
+        {
+          "designator": "C",
+          "counter": "3",
+          "runways": [
+            "07C",
+            "07R"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        },
+        {
+          "designator": "B",
+          "counter": "2",
+          "runways": [
+            "18"
+          ],
+          "climb": 40,
+          "tier": "approval"
+        }
+      ]
+    }
+  },
+  "gates": {
+    "airlines": {
+      "AAL": {
+        "name": "American Airlines",
+        "gates": [
+          "J2-4/N"
+        ]
+      },
+      "AAR": {
+        "name": "Asiana Airlines",
+        "gates": [
+          "B4X",
+          "B23",
+          "B28",
+          "B46",
+          "B26"
+        ]
+      },
+      "ACA": {
+        "name": "Air Canada",
+        "gates": [
+          "B4X"
+        ]
+      },
+      "AEA": {
+        "name": "Air Europa",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "AEE": {
+        "name": "Aegean Airlines",
+        "gates": [
+          "A1-40"
+        ]
+      },
+      "AFR": {
+        "name": "Air France",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "AIC": {
+        "name": "Air India",
+        "gates": [
+          "C13-15",
+          "B"
+        ]
+      },
+      "ALK": {
+        "name": "Sri Lankan Airlines",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "ANA": {
+        "name": "All Nippon Airways",
+        "gates": [
+          "B"
+        ]
+      },
+      "ASL": {
+        "name": "Air Serbia",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "AUA": {
+        "name": "Austrian Airlines",
+        "gates": [
+          "A1-40"
+        ]
+      },
+      "BAW": {
+        "name": "British Airways",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "BEL": {
+        "name": "Brussels Airlines",
+        "gates": [
+          "A1-40"
+        ]
+      },
+      "BTI": {
+        "name": "Air Baltic",
+        "gates": [
+          "A1-40"
+        ]
+      },
+      "CAI": {
+        "name": "Corendon Airlines",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "CAL": {
+        "name": "China Airlines",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "CCA": {
+        "name": "Air China",
+        "gates": [
+          "C8-15",
+          "B"
+        ]
+      },
+      "CES": {
+        "name": "China Eastern",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "CFE": {
+        "name": "BA City Flyer",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "CFG": {
+        "name": "Condor",
+        "gates": [
+          "A1-40",
+          "V106-118/R",
+          "V151-178/R",
+          "F211-225",
+          "B"
+        ]
+      },
+      "CPA": {
+        "name": "Cathay Pacific",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "CSN": {
+        "name": "China Southern",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "CTN": {
+        "name": "Croatia Airlines",
+        "gates": [
+          "A1-40",
+          "V151-178/R",
+          "V172/R"
+        ]
+      },
+      "DAH": {
+        "name": "Air Algérie",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "DAL": {
+        "name": "Delta Air Lines",
+        "gates": [
+          "J11-17/N"
+        ]
+      },
+      "DLA": {
+        "name": "Air Dolomiti",
+        "gates": [
+          "V93-118/R",
+          "V136-178/R"
+        ]
+      },
+      "DLH": {
+        "name": "Lufthansa",
+        "gates": [
+          "V106-270/R",
+          "A15-25",
+          "A50-69",
+          "V164-170/R",
+          "V9X/R",
+          "B2X",
+          "B4X",
+          "A",
+          "B",
+          "D",
+          "E"
+        ]
+      },
+      "EIN": {
+        "name": "Aer Lingus",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "EJU": {
+        "name": "easy Jet Europe",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "ELY": {
+        "name": "Cargo im Süden El Al",
+        "gates": [
+          "C6"
+        ]
+      },
+      "ETD": {
+        "name": "Etihad Airways",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "ETH": {
+        "name": "Ethiopian Airlines",
+        "gates": [
+          "C6-11",
+          "B"
+        ]
+      },
+      "EWG": {
+        "name": "Eurowings",
+        "gates": [
+          "C4-6",
+          "B4X",
+          "B27"
+        ]
+      },
+      "FHY": {
+        "name": "Freebird Airlines",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "FIN": {
+        "name": "Finnair",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "FOE": {
+        "name": "FLYONE Romania",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "GFA": {
+        "name": "Gulf Air",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "HVN": {
+        "name": "Vietnam Airlines",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "HYM": {
+        "name": "Hi Sky",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "HYS": {
+        "name": "Hi Sky Europe",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "IBE": {
+        "name": "Iberia",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "ICE": {
+        "name": "Icelandair",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "ITY": {
+        "name": "ITA Airways",
+        "gates": [
+          "A1-40"
+        ]
+      },
+      "JAL": {
+        "name": "Japan Airlines",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "KAC": {
+        "name": "Kuwait Airways",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "KAL": {
+        "name": "Korean Air",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "KLM": {
+        "name": "KLM",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "KZR": {
+        "name": "Air Astana",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "LBT": {
+        "name": "Nouvelair",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "LHX": {
+        "name": "Lufthansa City Airlines",
+        "gates": [
+          "A",
+          "B"
+        ]
+      },
+      "LOT": {
+        "name": "LOT Polish Airlines",
+        "gates": [
+          "A1-40",
+          "V106-178/R",
+          "B10"
+        ]
+      },
+      "LZB": {
+        "name": "Bulgaria Air",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "MEA": {
+        "name": "Middle East Airlines",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "MFX": {
+        "name": "Centrum Air",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "MGL": {
+        "name": "Mongolian Airlines",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "MNE": {
+        "name": "Air Montenegro",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "MSC": {
+        "name": "Air Cairo",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "MSR": {
+        "name": "Egypt Air",
+        "gates": [
+          "B"
+        ]
+      },
+      "NMA": {
+        "name": "Nesma Airlines",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "OCN": {
+        "name": "Discover Airlines",
+        "gates": [
+          "C8-16",
+          "V164-170/R",
+          "V106-178/R",
+          "C2-6",
+          "V266-270/R",
+          "A33X",
+          "B10",
+          "A"
+        ]
+      },
+      "OMA": {
+        "name": "Oman Air",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "PGT": {
+        "name": "Pegasus Airlines",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "PUE": {
+        "name": "Plus Ultra",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "QNT": {
+        "name": "Qanot Sharq",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "QTR": {
+        "name": "Qatar Airways",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "RAM": {
+        "name": "Royal Air Maroc",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "RJA": {
+        "name": "Royal Jordanian",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "ROT": {
+        "name": "TAROM",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "RZO": {
+        "name": "Azores Airlines",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "SAS": {
+        "name": "Scandinavian Airlines",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "SEH": {
+        "name": "SKY express",
+        "gates": [
+          "H/S"
+        ]
+      },
+      "SIA": {
+        "name": "Singapore Airlines",
+        "gates": [
+          "B4X",
+          "B46"
+        ]
+      },
+      "SVA": {
+        "name": "Saudi Arabian Airlines",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "SWR": {
+        "name": "Swiss",
+        "gates": [
+          "A1-40"
+        ]
+      },
+      "SXS": {
+        "name": "Sun Express",
+        "gates": [
+          "B",
+          "C"
+        ]
+      },
+      "TAM": {
+        "name": "LATAM Airlines",
+        "gates": [
+          "C8",
+          "B42",
+          "B48"
+        ]
+      },
+      "TAP": {
+        "name": "TAP Air Portugal",
+        "gates": [
+          "A1-40"
+        ]
+      },
+      "TAR": {
+        "name": "Tunisair",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "THA": {
+        "name": "Thai Airways",
+        "gates": [
+          "B"
+        ]
+      },
+      "THY": {
+        "name": "Turkish Airlines",
+        "gates": [
+          "B"
+        ]
+      },
+      "TKJ": {
+        "name": "AJet",
+        "gates": [
+          "C4-6"
+        ]
+      },
+      "TUA": {
+        "name": "Turkmenistan Airlines",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "TUI": {
+        "name": "TUI fly",
+        "gates": [
+          "H/S",
+          "J/N"
+        ]
+      },
+      "TWB": {
+        "name": "T’way Air",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "UAE": {
+        "name": "Emirates",
+        "gates": [
+          "J6/N",
+          "J9/N",
+          "J/N"
+        ]
+      },
+      "UAL": {
+        "name": "United Airlines",
+        "gates": [
+          "A15-25",
+          "V164-170/R"
+        ]
+      },
+      "UBD": {
+        "name": "Fly Erbil",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "UZB": {
+        "name": "Uzbekistan Airways",
+        "gates": [
+          "J/N"
+        ]
+      },
+      "BCS": {
+        "name": "European Air Transport",
+        "gates": [
+          "F231-232",
+          "K"
+        ]
+      },
+      "BOX": {
+        "name": "Aero Logic",
+        "gates": [
+          "F232-238",
+          "F21X"
+        ]
+      },
+      "FDX": {
+        "name": "Fed Ex",
+        "gates": [
+          "F233-234"
+        ]
+      },
+      "GEC": {
+        "name": "Lufthansa Cargo",
+        "gates": [
+          "F211-225",
+          "V266-270/R"
+        ]
+      },
+      "TAY": {
+        "name": "ASL Airlines Belgium",
+        "gates": [
+          "F233-234"
+        ]
+      },
+      "FPO": {
+        "name": "ASL Airlines France",
+        "gates": [
+          "F233-234"
+        ]
+      }
+    },
+    "superHeavy": [
+      "A54-66",
+      "B26",
+      "B28",
+      "B46",
+      "C14S",
+      "C15S",
+      "C16S",
+      "D4",
+      "E2",
+      "E5",
+      "F231-234",
+      "F237",
+      "F238",
+      "G7",
+      "G9",
+      "G11",
+      "G13",
+      "J6-9",
+      "K8",
+      "K10",
+      "V135",
+      "V152",
+      "V160"
+    ],
+    "apronSouth": [
+      "H",
+      "J"
+    ]
+  },
+  "frequencies": {
+    "EDDF_DEL": "122.035",
+    "EDDF_A_GND": "121.855",
+    "EDDF_TWR": "119.905",
+    "EDDF_APP": "120.805",
+    "EDGG_S_CTR": "123.280",
+    "EDDF_A_APP": "127.280",
+    "EDDF_DEP": "120.155",
+    "EDDF_EA_GND": "121.955",
+    "EDDF_N_TWR": "136.500",
+    "EDDF_N_APP": "120.805",
+    "EDGG_N_CTR": "135.650",
+    "EDDF_WA_GND": "121.755",
+    "EDDF_S_TWR": "119.905",
+    "EDDF_S_APP": "125.355",
+    "EDGG_CTR": "136.955"
+  },
+  "stands": [
+    {
+      "id": "A1",
+      "lat": 50.049161,
+      "lon": 8.571019
+    },
+    {
+      "id": "A11",
+      "lat": 50.049072,
+      "lon": 8.569508
+    },
+    {
+      "id": "A13",
+      "lat": 50.048642,
+      "lon": 8.56905
+    },
+    {
+      "id": "A14",
+      "lat": 50.047756,
+      "lon": 8.568022
+    },
+    {
+      "id": "A15",
+      "lat": 50.048147,
+      "lon": 8.568697
+    },
+    {
+      "id": "A16",
+      "lat": 50.047236,
+      "lon": 8.567778
+    },
+    {
+      "id": "A17",
+      "lat": 50.047617,
+      "lon": 8.568494
+    },
+    {
+      "id": "A18",
+      "lat": 50.046742,
+      "lon": 8.567425
+    },
+    {
+      "id": "A19",
+      "lat": 50.047167,
+      "lon": 8.567997
+    },
+    {
+      "id": "A20",
+      "lat": 50.046239,
+      "lon": 8.567067
+    },
+    {
+      "id": "A21",
+      "lat": 50.046681,
+      "lon": 8.56765
+    },
+    {
+      "id": "A22",
+      "lat": 50.045658,
+      "lon": 8.56665
+    },
+    {
+      "id": "A23",
+      "lat": 50.046183,
+      "lon": 8.567297
+    },
+    {
+      "id": "A24",
+      "lat": 50.045231,
+      "lon": 8.566175
+    },
+    {
+      "id": "A25",
+      "lat": 50.045597,
+      "lon": 8.566883
+    },
+    {
+      "id": "A26",
+      "lat": 50.044594,
+      "lon": 8.565461
+    },
+    {
+      "id": "A28",
+      "lat": 50.044472,
+      "lon": 8.56495
+    },
+    {
+      "id": "A30",
+      "lat": 50.04435,
+      "lon": 8.564431
+    },
+    {
+      "id": "A34",
+      "lat": 50.044094,
+      "lon": 8.563364
+    },
+    {
+      "id": "A36",
+      "lat": 50.043969,
+      "lon": 8.56285
+    },
+    {
+      "id": "A38",
+      "lat": 50.043844,
+      "lon": 8.562325
+    },
+    {
+      "id": "A40",
+      "lat": 50.043722,
+      "lon": 8.561814
+    },
+    {
+      "id": "A50",
+      "lat": 50.048331,
+      "lon": 8.565697
+    },
+    {
+      "id": "A52",
+      "lat": 50.048119,
+      "lon": 8.564747
+    },
+    {
+      "id": "A54",
+      "lat": 50.047869,
+      "lon": 8.5637
+    },
+    {
+      "id": "A54A",
+      "lat": 50.047689,
+      "lon": 8.563875
+    },
+    {
+      "id": "A54B",
+      "lat": 50.04755,
+      "lon": 8.563544
+    },
+    {
+      "id": "A58",
+      "lat": 50.047597,
+      "lon": 8.562553
+    },
+    {
+      "id": "A58A",
+      "lat": 50.047417,
+      "lon": 8.562728
+    },
+    {
+      "id": "A58B",
+      "lat": 50.047275,
+      "lon": 8.5624
+    },
+    {
+      "id": "A62",
+      "lat": 50.047322,
+      "lon": 8.561408
+    },
+    {
+      "id": "A62A",
+      "lat": 50.047142,
+      "lon": 8.561583
+    },
+    {
+      "id": "A62B",
+      "lat": 50.047003,
+      "lon": 8.561253
+    },
+    {
+      "id": "A66",
+      "lat": 50.047047,
+      "lon": 8.560261
+    },
+    {
+      "id": "A66A",
+      "lat": 50.046869,
+      "lon": 8.560439
+    },
+    {
+      "id": "A66B",
+      "lat": 50.046733,
+      "lon": 8.560108
+    },
+    {
+      "id": "A69",
+      "lat": 50.0468,
+      "lon": 8.559225
+    },
+    {
+      "id": "B10",
+      "lat": 50.048675,
+      "lon": 8.571606
+    },
+    {
+      "id": "B20",
+      "lat": 50.048028,
+      "lon": 8.572178
+    },
+    {
+      "id": "B22",
+      "lat": 50.047347,
+      "lon": 8.571689
+    },
+    {
+      "id": "B23",
+      "lat": 50.047139,
+      "lon": 8.572319
+    },
+    {
+      "id": "B24",
+      "lat": 50.046861,
+      "lon": 8.571325
+    },
+    {
+      "id": "B25",
+      "lat": 50.046522,
+      "lon": 8.571036
+    },
+    {
+      "id": "B26",
+      "lat": 50.046133,
+      "lon": 8.571025
+    },
+    {
+      "id": "B27",
+      "lat": 50.046361,
+      "lon": 8.572
+    },
+    {
+      "id": "B28",
+      "lat": 50.046672,
+      "lon": 8.572003
+    },
+    {
+      "id": "B41",
+      "lat": 50.048672,
+      "lon": 8.574214
+    },
+    {
+      "id": "B42",
+      "lat": 50.047767,
+      "lon": 8.574975
+    },
+    {
+      "id": "B43",
+      "lat": 50.048264,
+      "lon": 8.575
+    },
+    {
+      "id": "B44",
+      "lat": 50.047978,
+      "lon": 8.575992
+    },
+    {
+      "id": "B45",
+      "lat": 50.047853,
+      "lon": 8.576553
+    },
+    {
+      "id": "B46",
+      "lat": 50.047628,
+      "lon": 8.576817
+    },
+    {
+      "id": "B47",
+      "lat": 50.047353,
+      "lon": 8.5764
+    },
+    {
+      "id": "B48",
+      "lat": 50.047539,
+      "lon": 8.5757
+    },
+    {
+      "id": "C2",
+      "lat": 50.050075,
+      "lon": 8.574489
+    },
+    {
+      "id": "C4",
+      "lat": 50.050425,
+      "lon": 8.575397
+    },
+    {
+      "id": "C5",
+      "lat": 50.050225,
+      "lon": 8.576169
+    },
+    {
+      "id": "C6",
+      "lat": 50.049986,
+      "lon": 8.576983
+    },
+    {
+      "id": "C8",
+      "lat": 50.049708,
+      "lon": 8.578028
+    },
+    {
+      "id": "C11",
+      "lat": 50.049514,
+      "lon": 8.578958
+    },
+    {
+      "id": "C13",
+      "lat": 50.049242,
+      "lon": 8.579861
+    },
+    {
+      "id": "C14",
+      "lat": 50.049375,
+      "lon": 8.580483
+    },
+    {
+      "id": "C14S",
+      "lat": 50.049369,
+      "lon": 8.580467
+    },
+    {
+      "id": "C15",
+      "lat": 50.049647,
+      "lon": 8.581628
+    },
+    {
+      "id": "C15A",
+      "lat": 50.049581,
+      "lon": 8.581733
+    },
+    {
+      "id": "C15B",
+      "lat": 50.049278,
+      "lon": 8.581508
+    },
+    {
+      "id": "C15S",
+      "lat": 50.049642,
+      "lon": 8.581606
+    },
+    {
+      "id": "C16",
+      "lat": 50.049939,
+      "lon": 8.582758
+    },
+    {
+      "id": "C16A",
+      "lat": 50.049867,
+      "lon": 8.582864
+    },
+    {
+      "id": "C16B",
+      "lat": 50.04955,
+      "lon": 8.582656
+    },
+    {
+      "id": "C16S",
+      "lat": 50.049933,
+      "lon": 8.582733
+    },
+    {
+      "id": "D1",
+      "lat": 50.051017,
+      "lon": 8.587253
+    },
+    {
+      "id": "D1A",
+      "lat": 50.050775,
+      "lon": 8.587503
+    },
+    {
+      "id": "D4",
+      "lat": 50.050764,
+      "lon": 8.586225
+    },
+    {
+      "id": "D4A",
+      "lat": 50.050628,
+      "lon": 8.586392
+    },
+    {
+      "id": "D4B",
+      "lat": 50.050381,
+      "lon": 8.586131
+    },
+    {
+      "id": "D5",
+      "lat": 50.050514,
+      "lon": 8.585175
+    },
+    {
+      "id": "D5A",
+      "lat": 50.050328,
+      "lon": 8.585403
+    },
+    {
+      "id": "D8",
+      "lat": 50.050264,
+      "lon": 8.584136
+    },
+    {
+      "id": "D8A",
+      "lat": 50.049994,
+      "lon": 8.584269
+    },
+    {
+      "id": "E2",
+      "lat": 50.051258,
+      "lon": 8.588306
+    },
+    {
+      "id": "E2A",
+      "lat": 50.051128,
+      "lon": 8.588486
+    },
+    {
+      "id": "E2B",
+      "lat": 50.050875,
+      "lon": 8.588214
+    },
+    {
+      "id": "E5",
+      "lat": 50.051553,
+      "lon": 8.589536
+    },
+    {
+      "id": "E5A",
+      "lat": 50.051425,
+      "lon": 8.589728
+    },
+    {
+      "id": "E5B",
+      "lat": 50.051175,
+      "lon": 8.589456
+    },
+    {
+      "id": "E6",
+      "lat": 50.051808,
+      "lon": 8.590603
+    },
+    {
+      "id": "E6A",
+      "lat": 50.051539,
+      "lon": 8.590753
+    },
+    {
+      "id": "E9",
+      "lat": 50.052069,
+      "lon": 8.591658
+    },
+    {
+      "id": "E9A",
+      "lat": 50.051789,
+      "lon": 8.5918
+    },
+    {
+      "id": "F211",
+      "lat": 50.039744,
+      "lon": 8.544253
+    },
+    {
+      "id": "F212",
+      "lat": 50.040342,
+      "lon": 8.543744
+    },
+    {
+      "id": "F213",
+      "lat": 50.039906,
+      "lon": 8.544939
+    },
+    {
+      "id": "F214",
+      "lat": 50.040539,
+      "lon": 8.544575
+    },
+    {
+      "id": "F215",
+      "lat": 50.040694,
+      "lon": 8.548228
+    },
+    {
+      "id": "F216",
+      "lat": 50.041331,
+      "lon": 8.547878
+    },
+    {
+      "id": "F221",
+      "lat": 50.038647,
+      "lon": 8.540978
+    },
+    {
+      "id": "F222",
+      "lat": 50.038731,
+      "lon": 8.540928
+    },
+    {
+      "id": "F223",
+      "lat": 50.038989,
+      "lon": 8.540786
+    },
+    {
+      "id": "F224",
+      "lat": 50.039267,
+      "lon": 8.540542
+    },
+    {
+      "id": "F225",
+      "lat": 50.039339,
+      "lon": 8.540625
+    },
+    {
+      "id": "F231",
+      "lat": 50.038483,
+      "lon": 8.534781
+    },
+    {
+      "id": "F232",
+      "lat": 50.038164,
+      "lon": 8.53345
+    },
+    {
+      "id": "F232A",
+      "lat": 50.037358,
+      "lon": 8.533917
+    },
+    {
+      "id": "F233",
+      "lat": 50.037836,
+      "lon": 8.532075
+    },
+    {
+      "id": "F233A",
+      "lat": 50.037031,
+      "lon": 8.532542
+    },
+    {
+      "id": "F234",
+      "lat": 50.037519,
+      "lon": 8.530747
+    },
+    {
+      "id": "F235",
+      "lat": 50.037233,
+      "lon": 8.529539
+    },
+    {
+      "id": "F237",
+      "lat": 50.037672,
+      "lon": 8.527567
+    },
+    {
+      "id": "F238",
+      "lat": 50.037375,
+      "lon": 8.526325
+    },
+    {
+      "id": "G1",
+      "lat": 50.031572,
+      "lon": 8.583569
+    },
+    {
+      "id": "G2",
+      "lat": 50.031686,
+      "lon": 8.584783
+    },
+    {
+      "id": "G3",
+      "lat": 50.031928,
+      "lon": 8.583825
+    },
+    {
+      "id": "G4",
+      "lat": 50.0323,
+      "lon": 8.585219
+    },
+    {
+      "id": "G5",
+      "lat": 50.032283,
+      "lon": 8.584078
+    },
+    {
+      "id": "G6",
+      "lat": 50.032917,
+      "lon": 8.585661
+    },
+    {
+      "id": "G7",
+      "lat": 50.032781,
+      "lon": 8.584583
+    },
+    {
+      "id": "G8",
+      "lat": 50.033533,
+      "lon": 8.5861
+    },
+    {
+      "id": "G9",
+      "lat": 50.033517,
+      "lon": 8.585108
+    },
+    {
+      "id": "G10",
+      "lat": 50.034353,
+      "lon": 8.586683
+    },
+    {
+      "id": "G11",
+      "lat": 50.034411,
+      "lon": 8.585747
+    },
+    {
+      "id": "G12",
+      "lat": 50.034969,
+      "lon": 8.587122
+    },
+    {
+      "id": "G13",
+      "lat": 50.035147,
+      "lon": 8.586269
+    },
+    {
+      "id": "G14",
+      "lat": 50.035581,
+      "lon": 8.587558
+    },
+    {
+      "id": "G15",
+      "lat": 50.035819,
+      "lon": 8.586758
+    },
+    {
+      "id": "G16",
+      "lat": 50.036192,
+      "lon": 8.587192
+    },
+    {
+      "id": "G16A",
+      "lat": 50.036631,
+      "lon": 8.588167
+    },
+    {
+      "id": "H1",
+      "lat": 50.031536,
+      "lon": 8.579939
+    },
+    {
+      "id": "H2",
+      "lat": 50.031764,
+      "lon": 8.580897
+    },
+    {
+      "id": "H3",
+      "lat": 50.032008,
+      "lon": 8.579689
+    },
+    {
+      "id": "H4",
+      "lat": 50.032219,
+      "lon": 8.580569
+    },
+    {
+      "id": "H5",
+      "lat": 50.032564,
+      "lon": 8.579294
+    },
+    {
+      "id": "H6",
+      "lat": 50.032792,
+      "lon": 8.580242
+    },
+    {
+      "id": "H7",
+      "lat": 50.033172,
+      "lon": 8.578836
+    },
+    {
+      "id": "H8",
+      "lat": 50.033439,
+      "lon": 8.580014
+    },
+    {
+      "id": "H9",
+      "lat": 50.033553,
+      "lon": 8.578619
+    },
+    {
+      "id": "H10",
+      "lat": 50.033817,
+      "lon": 8.579797
+    },
+    {
+      "id": "H11",
+      "lat": 50.033931,
+      "lon": 8.5784
+    },
+    {
+      "id": "H12",
+      "lat": 50.034197,
+      "lon": 8.579578
+    },
+    {
+      "id": "H13",
+      "lat": 50.034311,
+      "lon": 8.578183
+    },
+    {
+      "id": "H14",
+      "lat": 50.034578,
+      "lon": 8.579361
+    },
+    {
+      "id": "H701",
+      "lat": 50.021769,
+      "lon": 8.531875
+    },
+    {
+      "id": "J1",
+      "lat": 50.029728,
+      "lon": 8.577711
+    },
+    {
+      "id": "J2",
+      "lat": 50.030458,
+      "lon": 8.577342
+    },
+    {
+      "id": "J3",
+      "lat": 50.029942,
+      "lon": 8.576972
+    },
+    {
+      "id": "J4",
+      "lat": 50.030739,
+      "lon": 8.576397
+    },
+    {
+      "id": "J5",
+      "lat": 50.030222,
+      "lon": 8.576031
+    },
+    {
+      "id": "J6",
+      "lat": 50.031131,
+      "lon": 8.575064
+    },
+    {
+      "id": "J7",
+      "lat": 50.030606,
+      "lon": 8.574689
+    },
+    {
+      "id": "J8",
+      "lat": 50.031475,
+      "lon": 8.573925
+    },
+    {
+      "id": "J9",
+      "lat": 50.030953,
+      "lon": 8.573556
+    },
+    {
+      "id": "J10",
+      "lat": 50.031806,
+      "lon": 8.572781
+    },
+    {
+      "id": "J11",
+      "lat": 50.031283,
+      "lon": 8.572408
+    },
+    {
+      "id": "J12",
+      "lat": 50.032158,
+      "lon": 8.57165
+    },
+    {
+      "id": "J13",
+      "lat": 50.031594,
+      "lon": 8.571325
+    },
+    {
+      "id": "J15",
+      "lat": 50.031847,
+      "lon": 8.570519
+    },
+    {
+      "id": "J17",
+      "lat": 50.03235,
+      "lon": 8.570753
+    },
+    {
+      "id": "K2",
+      "lat": 50.027881,
+      "lon": 8.577547
+    },
+    {
+      "id": "K4",
+      "lat": 50.0277,
+      "lon": 8.576789
+    },
+    {
+      "id": "K6",
+      "lat": 50.027464,
+      "lon": 8.5758
+    },
+    {
+      "id": "K8",
+      "lat": 50.027206,
+      "lon": 8.574714
+    },
+    {
+      "id": "K10",
+      "lat": 50.026922,
+      "lon": 8.573531
+    },
+    {
+      "id": "V93",
+      "lat": 50.0499,
+      "lon": 8.599625
+    },
+    {
+      "id": "V94",
+      "lat": 50.049656,
+      "lon": 8.598544
+    },
+    {
+      "id": "V95",
+      "lat": 50.049431,
+      "lon": 8.597608
+    },
+    {
+      "id": "V96",
+      "lat": 50.0492,
+      "lon": 8.596639
+    },
+    {
+      "id": "V97",
+      "lat": 50.048967,
+      "lon": 8.595661
+    },
+    {
+      "id": "V106",
+      "lat": 50.049561,
+      "lon": 8.5924
+    },
+    {
+      "id": "V107",
+      "lat": 50.049728,
+      "lon": 8.592306
+    },
+    {
+      "id": "V108",
+      "lat": 50.049428,
+      "lon": 8.591722
+    },
+    {
+      "id": "V109",
+      "lat": 50.049569,
+      "lon": 8.591636
+    },
+    {
+      "id": "V110",
+      "lat": 50.049244,
+      "lon": 8.590958
+    },
+    {
+      "id": "V111",
+      "lat": 50.049389,
+      "lon": 8.590875
+    },
+    {
+      "id": "V112",
+      "lat": 50.049064,
+      "lon": 8.590308
+    },
+    {
+      "id": "V113",
+      "lat": 50.049069,
+      "lon": 8.589544
+    },
+    {
+      "id": "V114",
+      "lat": 50.048925,
+      "lon": 8.589625
+    },
+    {
+      "id": "V115",
+      "lat": 50.048889,
+      "lon": 8.588783
+    },
+    {
+      "id": "V116",
+      "lat": 50.048744,
+      "lon": 8.588867
+    },
+    {
+      "id": "V117",
+      "lat": 50.048731,
+      "lon": 8.588114
+    },
+    {
+      "id": "V118",
+      "lat": 50.048558,
+      "lon": 8.588211
+    },
+    {
+      "id": "V119",
+      "lat": 50.048128,
+      "lon": 8.585936
+    },
+    {
+      "id": "V120",
+      "lat": 50.048039,
+      "lon": 8.585808
+    },
+    {
+      "id": "V121",
+      "lat": 50.048,
+      "lon": 8.585139
+    },
+    {
+      "id": "V122",
+      "lat": 50.047789,
+      "lon": 8.584794
+    },
+    {
+      "id": "V123",
+      "lat": 50.047808,
+      "lon": 8.584333
+    },
+    {
+      "id": "V124",
+      "lat": 50.047544,
+      "lon": 8.583772
+    },
+    {
+      "id": "V125",
+      "lat": 50.047567,
+      "lon": 8.583581
+    },
+    {
+      "id": "V126",
+      "lat": 50.047322,
+      "lon": 8.582567
+    },
+    {
+      "id": "V127",
+      "lat": 50.047208,
+      "lon": 8.582364
+    },
+    {
+      "id": "V128",
+      "lat": 50.047222,
+      "lon": 8.581878
+    },
+    {
+      "id": "V129",
+      "lat": 50.046967,
+      "lon": 8.581356
+    },
+    {
+      "id": "V130",
+      "lat": 50.046986,
+      "lon": 8.581153
+    },
+    {
+      "id": "V134",
+      "lat": 50.043689,
+      "lon": 8.570453
+    },
+    {
+      "id": "V135",
+      "lat": 50.043617,
+      "lon": 8.57015
+    },
+    {
+      "id": "V136",
+      "lat": 50.043544,
+      "lon": 8.56985
+    },
+    {
+      "id": "V143",
+      "lat": 50.045556,
+      "lon": 8.562436
+    },
+    {
+      "id": "V144",
+      "lat": 50.045775,
+      "lon": 8.563281
+    },
+    {
+      "id": "V151",
+      "lat": 50.04155,
+      "lon": 8.561431
+    },
+    {
+      "id": "V152",
+      "lat": 50.041475,
+      "lon": 8.561133
+    },
+    {
+      "id": "V153",
+      "lat": 50.041411,
+      "lon": 8.560828
+    },
+    {
+      "id": "V157",
+      "lat": 50.040839,
+      "lon": 8.558425
+    },
+    {
+      "id": "V158",
+      "lat": 50.040642,
+      "lon": 8.557706
+    },
+    {
+      "id": "V159",
+      "lat": 50.040611,
+      "lon": 8.557578
+    },
+    {
+      "id": "V160",
+      "lat": 50.040469,
+      "lon": 8.556981
+    },
+    {
+      "id": "V161",
+      "lat": 50.040378,
+      "lon": 8.556594
+    },
+    {
+      "id": "V162",
+      "lat": 50.040319,
+      "lon": 8.556356
+    },
+    {
+      "id": "V163",
+      "lat": 50.040144,
+      "lon": 8.555608
+    },
+    {
+      "id": "V164",
+      "lat": 50.039125,
+      "lon": 8.55135
+    },
+    {
+      "id": "V166",
+      "lat": 50.038564,
+      "lon": 8.549006
+    },
+    {
+      "id": "V167",
+      "lat": 50.038339,
+      "lon": 8.548067
+    },
+    {
+      "id": "V168",
+      "lat": 50.038114,
+      "lon": 8.547122
+    },
+    {
+      "id": "V169",
+      "lat": 50.037853,
+      "lon": 8.546033
+    },
+    {
+      "id": "V170",
+      "lat": 50.037628,
+      "lon": 8.545094
+    },
+    {
+      "id": "V171",
+      "lat": 50.036972,
+      "lon": 8.542317
+    },
+    {
+      "id": "V171A",
+      "lat": 50.036997,
+      "lon": 8.542419
+    },
+    {
+      "id": "V171B",
+      "lat": 50.036881,
+      "lon": 8.541967
+    },
+    {
+      "id": "V172",
+      "lat": 50.036769,
+      "lon": 8.541511
+    },
+    {
+      "id": "V173",
+      "lat": 50.036575,
+      "lon": 8.540697
+    },
+    {
+      "id": "V173A",
+      "lat": 50.036661,
+      "lon": 8.541053
+    },
+    {
+      "id": "V173B",
+      "lat": 50.03655,
+      "lon": 8.540594
+    },
+    {
+      "id": "V174",
+      "lat": 50.036308,
+      "lon": 8.539575
+    },
+    {
+      "id": "V175",
+      "lat": 50.036128,
+      "lon": 8.538817
+    },
+    {
+      "id": "V176",
+      "lat": 50.035944,
+      "lon": 8.53805
+    },
+    {
+      "id": "V177",
+      "lat": 50.035783,
+      "lon": 8.537383
+    },
+    {
+      "id": "V178",
+      "lat": 50.035625,
+      "lon": 8.536717
+    },
+    {
+      "id": "V266",
+      "lat": 50.037131,
+      "lon": 8.525383
+    },
+    {
+      "id": "V267",
+      "lat": 50.036989,
+      "lon": 8.524794
+    },
+    {
+      "id": "V268",
+      "lat": 50.036889,
+      "lon": 8.524181
+    },
+    {
+      "id": "V269",
+      "lat": 50.036747,
+      "lon": 8.523592
+    },
+    {
+      "id": "V270",
+      "lat": 50.036608,
+      "lon": 8.523003
+    },
+    {
+      "id": "V322",
+      "lat": 50.027131,
+      "lon": 8.569083
+    },
+    {
+      "id": "V324",
+      "lat": 50.027847,
+      "lon": 8.568669
+    },
+    {
+      "id": "V326",
+      "lat": 50.028564,
+      "lon": 8.568256
+    },
+    {
+      "id": "V328",
+      "lat": 50.029358,
+      "lon": 8.568164
+    },
+    {
+      "id": "V333",
+      "lat": 50.029283,
+      "lon": 8.565014
+    },
+    {
+      "id": "V335",
+      "lat": 50.029986,
+      "lon": 8.564608
+    },
+    {
+      "id": "V337",
+      "lat": 50.030736,
+      "lon": 8.564178
+    },
+    {
+      "id": "V340",
+      "lat": 50.030667,
+      "lon": 8.563961
+    },
+    {
+      "id": "V701",
+      "lat": 50.021769,
+      "lon": 8.531875
+    },
+    {
+      "id": "V702",
+      "lat": 50.022661,
+      "lon": 8.530692
+    },
+    {
+      "id": "V704",
+      "lat": 50.022781,
+      "lon": 8.531225
+    },
+    {
+      "id": "V706",
+      "lat": 50.022906,
+      "lon": 8.531756
+    },
+    {
+      "id": "V708",
+      "lat": 50.023042,
+      "lon": 8.532281
+    },
+    {
+      "id": "V711",
+      "lat": 50.021742,
+      "lon": 8.532675
+    },
+    {
+      "id": "V712",
+      "lat": 50.023158,
+      "lon": 8.532725
+    },
+    {
+      "id": "V713",
+      "lat": 50.021833,
+      "lon": 8.533061
+    },
+    {
+      "id": "V714",
+      "lat": 50.023256,
+      "lon": 8.533094
+    },
+    {
+      "id": "V715",
+      "lat": 50.021925,
+      "lon": 8.533447
+    },
+    {
+      "id": "V716",
+      "lat": 50.023353,
+      "lon": 8.533464
+    },
+    {
+      "id": "V717",
+      "lat": 50.022019,
+      "lon": 8.533833
+    },
+    {
+      "id": "V718",
+      "lat": 50.02345,
+      "lon": 8.533831
+    },
+    {
+      "id": "V719",
+      "lat": 50.022125,
+      "lon": 8.534203
+    },
+    {
+      "id": "V721",
+      "lat": 50.022233,
+      "lon": 8.534572
+    }
+  ]
+}

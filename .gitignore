@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.env
+*.log
+
+# Standalone .exe build (see README "Standalone .exe Release") - all
+# regenerated fresh by `npm run build:exe`, never hand-edited.
+backend/public/
+backend/assets/
+release/
+
+# Relay (README "Relay"): the agent's built-in relay address (scripts/build-agent.js) and the
+# broker's data when run outside Docker
+backend/src/relay/agent-defaults.json
+relay-data/
+download/
+legal/
+frontend/dev-dist/
+
+# Reference charts and generated PDFs are not part of the repository
+*.pdf

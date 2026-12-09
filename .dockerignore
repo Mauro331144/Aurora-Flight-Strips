@@ -1,0 +1,22 @@
+# Keeps the build context small: all of this is either rebuilt inside the image or irrelevant for it.
+# NOT listed on purpose: the JSON lists in the root (telephony, airports, runways) and airports/ - the image needs them.
+**/node_modules
+**/dist
+**/dev-dist
+backend/public
+backend/assets
+release
+.git
+.claude
+.remember
+**/.env
+*.log
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+deploy
+download
+legal
+relay-data
+backend/src/relay/agent-defaults.json

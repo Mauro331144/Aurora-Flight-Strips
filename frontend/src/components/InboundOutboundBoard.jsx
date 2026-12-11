@@ -82,7 +82,8 @@ function GroupHeader({ label }) {
 // rows, then the strips assumed by me, then the rest - those last two each
 // with their own step/jump buttons, moving within their own tier (moving a
 // strip never changes its tier; assuming/releasing does). "mine" and "rest"
-// are ONE keyed list, so a strip keeps its React state (open popovers,
+// are ONE keyed list (the emergency strips too: the EMERG tap moves a strip into the
+// first tier and the emergency box it opens must survive that), so a strip keeps its React state (open popovers,
 // collapsed flag) when assuming moves it from one tier to the other. The rest
 // tier gets group headers when the column's default sort is by runway.
 function BoardColumn({ emergency, mine, rest, onReorderMine, onReorderRest, renderStrip, groupLabel, leftHanded, showReorder }) {
@@ -95,16 +96,12 @@ function BoardColumn({ emergency, mine, rest, onReorderMine, onReorderRest, rend
     onMoveBottom: () => onReorder(index, list.length - 1),
   });
   const rows = [
+    ...emergency.map((strip) => ({ strip, tier: 'emergency' })),
     ...mine.map((strip, index) => ({ strip, index, tier: 'mine' })),
     ...withGroupHeaders(rest, groupLabel).map((entry, index) => ({ ...entry, index, tier: 'rest' })),
   ];
   return (
     <>
-      {emergency.map((strip) => (
-        <StripRow key={strip.callsign} strip={strip} dimmed={false} leftHanded={leftHanded} showReorder={showReorder}>
-          {renderStrip(strip)}
-        </StripRow>
-      ))}
       <div className="flex flex-col gap-2">
         {rows.map(({ strip, header, index, tier }) => (
           <Fragment key={strip.callsign}>
@@ -113,9 +110,11 @@ function BoardColumn({ emergency, mine, rest, onReorderMine, onReorderRest, rend
               strip={strip}
               dimmed={tier === 'rest' && !strip.assumedStation}
               reorderProps={
-                tier === 'mine'
-                  ? reorderPropsFor(mine, index, onReorderMine)
-                  : reorderPropsFor(rest, index, onReorderRest)
+                tier === 'emergency'
+                  ? undefined
+                  : tier === 'mine'
+                    ? reorderPropsFor(mine, index, onReorderMine)
+                    : reorderPropsFor(rest, index, onReorderRest)
               }
               leftHanded={leftHanded}
               showReorder={showReorder}

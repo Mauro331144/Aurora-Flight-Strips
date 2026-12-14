@@ -1641,7 +1641,7 @@ Node 26 existiert zwar, ist aber noch nicht LTS und von `@yao-pkg/pkg` noch nich
 **4. System, Setup & Socket-Stabilität**
 
 - **Auto-Setup ATC-Position**: `#CONN` (siehe unten) plus neues `guessAtcPositionFromCallsign()` in
-  `atcPositions.js` - bewusst konservativ (nur `_DEL`/`_GND`/`_APR`/`_TWR`/`_APP`/`_ARR`/`_DEP`, mit
+  `atcPositions.js` - bewusst konservativ (nur `_DEL`/`_GND`/`_APR`/`_TWR`/`_APP`/`_A_APP`/`_D_APP` (Fallback `_ARR`/`_DEP`), mit
   `_N_`/`_S_`-Erkennung nur für Tower/Approach, nicht für Apron, dessen Split hier Ost/West statt
   Nord/Süd ist) - läuft bei jeder Änderung von `ownCallsign`, überschreibt die gespeicherte Auswahl.
 - **`#CONN` erstmals genutzt**: die Doku nennt für `#CONN`s Erfolgsantwort uneindeutig `#CTRL;CALLSIGN`

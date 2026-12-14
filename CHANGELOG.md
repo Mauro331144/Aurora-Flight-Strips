@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Frankfurt ist ein normales Flughafenprofil: Stände, SID-Tabelle, Frequenzen und die Gate-Vorlieben der Airlines stehen in `airports/EDDF.json` (neue optionale Profilfelder `gates`, `frequencies`, `procedures.sidTable[].flag/tier`). Die vier EDDF-PDFs, ihre Parser (`backend/src/pdf/`), `pdf-parse` und der Bauschritt `prebuild:chart-data` entfallen; die Gate-Ziehung (`backend/src/gates.js`) ist für alle Flughäfen dieselbe.
 - Einrichtungsassistent: neue freiwillige Seite „Gates je Airline".
 - Das Projekt ist Open Source (MIT).
+- Neue Flughäfen: Die Standard-Sitzregeln erkennen IVAOs Rufzeichen für die Approach-Teile, `<ICAO>_A_APP` als Arrival und `<ICAO>_D_APP` als Departure (vorher nur `_ARR`/`_DEP`, die bleiben als Ausweichregel).
 
 ### Added
 - Flughäfen weltweit: Was bisher fest für Frankfurt eingebaut war (Pisten und Betriebsrichtungen, Sitze, Stationspräfixe, Go-Around, VFR-Meldepunkte, Rollweg-Buchstaben, Pushback-Richtungen, Übergangshöhe, Missweisung, Seiten-/Rückenwind-Grenze) steht jetzt in einem **Flughafenprofil** (JSON, `schema: 1`; `airports/EDDF.json` ist das mitgelieferte). Der Connector liefert es unter `/airport.json`, die Oberfläche lädt es vor dem Start; `AIRPORT_FILE`, `AIRPORT_ICAO` und `AIRPORTS_DIR` steuern, welches gilt. Frankfurt verhält sich wie vorher (Regressionstest gegen Mock-Aurora: Pier-Auswahl, Gate-Ziehung aus den Charts, SID-Tabelle, Text-Makros mit Frequenzen).

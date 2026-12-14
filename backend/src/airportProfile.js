@@ -81,8 +81,10 @@ function genericSeats() {
       { end: '_DEL', position: 'Delivery' },
       { has: ['_GND', '_APR'], position: 'Apron' },
       { has: ['_TWR'], position: 'Tower' },
-      { has: ['_ARR'], position: 'Arrival' },
-      { has: ['_DEP'], position: 'Departure' },
+      // IVAO names the approach slices <ICAO>_A_APP / <ICAO>_D_APP (EDDF_A_APP); _ARR/_DEP stay as fallbacks.
+      // Before '_APP', which these also contain.
+      { has: ['_A_APP', '_ARR'], position: 'Arrival' },
+      { has: ['_D_APP', '_DEP'], position: 'Departure' },
       { has: ['_APP'], position: 'Approach' },
     ],
     approachColumns: { Approach: ['inbound'], Arrival: ['inbound'], Departure: ['outbound'] },
@@ -493,6 +495,12 @@ if (require.main === module) {
   assert.equal(small.profile.procedures.sidRules, '');
   assert.equal(sanitize({ ...eddf, icao: 'EDDM' }).profile.procedures.sidRules, '', 'the Frankfurt SID rules stay with Frankfurt');
   assert.equal(sanitize(genericProfile({ seats: genericSeats() })).ok, true);
+  // a new airport's seats know IVAO's slice callsigns (first matching rule wins, as in frontend atcPositions.js)
+  const seatOf = (cs) => genericSeats().callsignRules.find((r) => (r.end ? cs.endsWith(r.end) : r.has.some((h) => cs.includes(h))))?.position;
+  assert.deepEqual(
+    ['EDDM_A_APP', 'EDDM_D_APP', 'EDDM_APP', 'EDDM_N_APP', 'EDDM_ARR', 'EDDM_TWR', 'EDDM_DEL'].map(seatOf),
+    ['Arrival', 'Departure', 'Approach', 'Approach', 'Arrival', 'Tower', 'Delivery']
+  );
 
   // the wizard steps nobody did: kept as a list, absent when there are none (so EDDF stays as it was)
   assert.equal('skipped' in ok.profile.meta, false);
